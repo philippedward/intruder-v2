@@ -1,0 +1,101 @@
+/* =========================
+   SETTINGS
+========================= */
+
+#settings-main {
+  flex-direction: column;
+  align-items: center;
+}
+
+.setting-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3rem;
+}
+
+.setting-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+#master-slider,
+#music-slider,
+#click-slider,
+#brightness-slider,
+#sensitivity-slider {
+  -webkit-appearance: none;
+  width: 200px;
+  height: 4px;
+  background: var(--crt-white-dim);
+  outline: none;
+  cursor: pointer;
+}
+
+#master-slider::-webkit-slider-thumb,
+#music-slider::-webkit-slider-thumb,
+#click-slider::-webkit-slider-thumb,
+#brightness-slider::-webkit-slider-thumb,
+#sensitivity-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  background: var(--crt-white);
+  box-shadow: 0 0 6px var(--crt-white);
+  cursor: pointer;
+}
+
+#master-slider::-webkit-slider-thumb:hover,
+#music-slider::-webkit-slider-thumb:hover,
+#click-slider::-webkit-slider-thumb:hover,
+#brightness-slider::-webkit-slider-thumb:hover,
+#sensitivity-slider::-webkit-slider-thumb:hover {
+  width: 18px;
+  height: 18px;
+  transition: all 0.1s;
+}
+
+#master-slider.dragging::-webkit-slider-thumb,
+#music-slider.dragging::-webkit-slider-thumb,
+#click-slider.dragging::-webkit-slider-thumb,
+#brightness-slider.dragging::-webkit-slider-thumb,
+#sensitivity-slider.dragging::-webkit-slider-thumb {
+  background: #00ff41;
+  box-shadow:
+    0 0 6px #00ff41,
+    0 0 12px rgba(0, 255, 65, 0.5);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  cursor:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Crect x='0' y='0' width='4' height='4' fill='%2300ff41'/%3E%3Crect x='4' y='4' width='4' height='4' fill='%2300ff41'/%3E%3C/svg%3E")
+      2 2,
+    auto !important;
+}
+
+#settings-main .difficulty-button {
+  width: 100%;
+}
+
+/* =========================
+   ICON RETURN
+========================= */
+
+.panel-back-icon svg {
+  filter: drop-shadow(0 0 8px var(--crt-white))
+    drop-shadow(0 0 15px var(--crt-white-dim));
+}
+
+.panel-back-icon h2,
+.panel-back-icon svg {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.panel-back-icon {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}

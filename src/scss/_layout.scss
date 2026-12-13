@@ -1,0 +1,86 @@
+/* =========================
+   VARIABLES RETRO
+========================= */
+
+:root {
+  --crt-white: #ffffff;
+  --crt-white-dim: #a5a5a5;
+  --crt-white-glow: rgba(255, 255, 255, 0.4);
+  --crt-dark: #000a00;
+  --crt-scan: rgba(0, 0, 0, 0.15);
+  --crt-flicker: rgba(255, 255, 255, 0.03);
+  --pixel-font: "VT323", monospace;
+  --mono-font: "Share Tech Mono", monospace;
+}
+
+/* =========================
+   RESET GLOBAL
+========================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+}
+
+img,
+video {
+  display: block;
+  width: 100%;
+}
+
+.only-computer {
+  display: none;
+}
+
+/* =========================
+   HOVER GLOBAL BOUTONS
+========================= */
+
+.difficulty-button:hover,
+#restart-button:hover,
+#back-button:hover,
+#resume-button:hover,
+#quit-button:hover,
+#menu-button:hover {
+  animation: shake 0.5s ease-in-out infinite;
+}
+
+/* =========================
+   GLISSER LES IMAGES
+========================= */
+
+.carousel-track img,
+.img-text img,
+.monster-parent {
+  -webkit-user-drag: none;
+  -moz-user-drag: none;
+  -ms-user-drag: none;
+}
+
+/* =========================
+   CURSOR RETRO
+========================= */
+
+*:not(.cursor-cross *) {
+  cursor:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Crect x='0' y='0' width='4' height='4' fill='%2300ff41'/%3E%3Crect x='4' y='4' width='4' height='4' fill='%2300ff41'/%3E%3C/svg%3E")
+      2 2,
+    auto !important;
+}
+
+.cursor-cross,
+.cursor-cross * {
+  cursor:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 16 16'%3E%3Cline x1='2' y1='2' x2='14' y2='14' stroke='red' stroke-width='2.5'/%3E%3Cline x1='14' y1='2' x2='2' y2='14' stroke='red' stroke-width='2.5'/%3E%3C/svg%3E")
+      10 10,
+    auto !important;
+}
+
+.cursor-locked * {
+  cursor: none !important;
+}

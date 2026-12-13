@@ -1,0 +1,148 @@
+    <div id="pause-menu" style="display: none">
+      <div class="game-title-mouve">
+        <h1 id="pause-title">
+          PAUSED
+          <span class="point-animation-p">.</span>
+        </h1>
+      </div>
+
+      <div id="pause-main-buttons" class="button-container">
+        <button class="difficulty-button" id="resume-button">
+          <h2>CONTINUE</h2>
+        </button>
+        <button class="difficulty-button" id="setting-button">
+          <h2>SETTINGS</h2>
+        </button>
+        <button class="difficulty-button panel-back-icon" id="quit-button">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="18"
+            height="11"
+            viewBox="0 0 18 11"
+            fill="none"
+          >
+            <path
+              d="M16.1053 0.916667V4.58333H3.62842L7.02 1.2925L5.68421 0L0 5.5L5.68421 11L7.02 9.69833L3.62842 6.41667H18V0.916667H16.1053Z"
+              fill="white"
+            />
+          </svg>
+          <h2>Exit</h2>
+        </button>
+      </div>
+
+      <div id="settings-main" style="display: none" class="button-container">
+        <button class="difficulty-button" id="btn-graphics">
+          <h2>GRAPHIC</h2>
+        </button>
+        <button class="difficulty-button" id="btn-sound">
+          <h2>SOUNDS</h2>
+        </button>
+        <button class="difficulty-button" id="btn-controls">
+          <h2>CONTROL</h2>
+        </button>
+        <button class="difficulty-button panel-back-icon" id="settings-back">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="18"
+            height="11"
+            viewBox="0 0 18 11"
+            fill="none"
+          >
+            <path
+              d="M16.1053 0.916667V4.58333H3.62842L7.02 1.2925L5.68421 0L0 5.5L5.68421 11L7.02 9.69833L3.62842 6.41667H18V0.916667H16.1053Z"
+              fill="white"
+            />
+          </svg>
+          <h2>RETURN</h2>
+        </button>
+      </div>
+      <div id="panel-graphics" style="display: none" class="setting-panel">
+        <div class="setting-row">
+          <h2>BRIGHTNESS</h2>
+          <input
+            type="range"
+            id="brightness-slider"
+            min="0"
+            max="100"
+            value="50"
+          />
+          <h2 id="brightness-value">50%</h2>
+        </div>
+        <button class="difficulty-button panel-back panel-back-icon">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="18"
+            height="11"
+            viewBox="0 0 18 11"
+            fill="none"
+          >
+            <path
+              d="M16.1053 0.916667V4.58333H3.62842L7.02 1.2925L5.68421 0L0 5.5L5.68421 11L7.02 9.69833L3.62842 6.41667H18V0.916667H16.1053Z"
+              fill="white"
+            />
+          </svg>
+          <h2>RETURN</h2>
+        </button>
+      </div>
+      <div id="panel-sound" style="display: none" class="setting-panel">
+        <div class="setting-row">
+          <h2>GENERAL</h2>
+          <input type="range" id="master-slider" min="0" max="100" value="50" />
+          <h2 id="master-value">50%</h2>
+        </div>
+        <div class="setting-row">
+          <h2>MUSIC</h2>
+          <input type="range" id="music-slider" min="0" max="100" value="50" />
+          <h2 id="music-value">50%</h2>
+        </div>
+        <div class="setting-row">
+          <h2>CLICK</h2>
+          <input type="range" id="click-slider" min="0" max="100" value="50" />
+          <h2 id="click-value">50%</h2>
+        </div>
+        <button class="difficulty-button panel-back panel-back-icon">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="18"
+            height="11"
+            viewBox="0 0 18 11"
+            fill="none"
+          >
+            <path
+              d="M16.1053 0.916667V4.58333H3.62842L7.02 1.2925L5.68421 0L0 5.5L5.68421 11L7.02 9.69833L3.62842 6.41667H18V0.916667H16.1053Z"
+              fill="white"
+            />
+          </svg>
+          <h2>RETURN</h2>
+        </button>
+      </div>
+      <div id="panel-controls" style="display: none" class="setting-panel">
+        <div class="setting-row">
+          <h2>MOUSE SENSITIVITY</h2>
+          <input
+            type="range"
+            id="sensitivity-slider"
+            min="1"
+            max="10"
+            value="5"
+          />
+          <h2 id="sensitivity-value">5</h2>
+        </div>
+        <button class="difficulty-button panel-back panel-back-icon">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="18"
+            height="11"
+            viewBox="0 0 18 11"
+            fill="none"
+          >
+            <path
+              d="M16.1053 0.916667V4.58333H3.62842L7.02 1.2925L5.68421 0L0 5.5L5.68421 11L7.02 9.69833L3.62842 6.41667H18V0.916667H16.1053Z"
+              fill="white"
+            />
+          </svg>
+          <h2>RETURN</h2>
+        </button>
+      </div>
+    </div>
+

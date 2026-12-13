@@ -1,0 +1,41 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Intruder</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="scss/main.scss" />
+    <link rel="icon" sizes="32x32" href="/src/img/logo.png?as=webp" />
+    <meta
+      name="description"
+      content="Jeu vidéo réaliser entièrement en Frontend et Blender. Projet eikon S6."
+    />
+  </head>
+  <body>
+    <include src="first-screen.html"></include>
+    <include src="sound.html"></include>
+    <include src="tuto-normal.html"></include>
+    <include src="tuto-hard.html"></include>
+    <include src="start-screen.html"></include>
+    <button id="menu-button">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="40"
+        height="40"
+        viewBox="0 0 211 211"
+        fill="none"
+      >
+        <path
+          d="M105.5 0C163.766 0 211 47.234 211 105.5C211 163.766 163.766 211 105.5 211C47.234 211 0 163.766 0 105.5C0 47.234 47.234 0 105.5 0ZM64.2998 136.75C61.5682 136.75 58.9482 137.835 57.0166 139.767C55.0851 141.698 54.0001 144.318 54 147.05C54 149.781 55.0852 152.401 57.0166 154.333C58.9482 156.265 61.5681 157.351 64.2998 157.351H146.7C149.432 157.351 152.052 156.265 153.983 154.333C155.915 152.401 157 149.781 157 147.05C157 144.318 155.915 141.698 153.983 139.767C152.052 137.835 149.432 136.75 146.7 136.75H64.2998ZM64.2998 95.375C61.5682 95.3751 58.9482 96.4601 57.0166 98.3916C55.085 100.323 54.0001 102.943 54 105.675C54 108.406 55.0851 111.026 57.0166 112.958C58.9482 114.89 61.5681 115.976 64.2998 115.976H146.7C149.432 115.976 152.052 114.89 153.983 112.958C155.915 111.026 157 108.406 157 105.675C157 102.943 155.915 100.323 153.983 98.3916C152.052 96.4601 149.432 95.3751 146.7 95.375H64.2998ZM64.2998 54C61.5681 54.0001 58.9482 55.085 57.0166 57.0166C55.085 58.9482 54.0001 61.5681 54 64.2998C54 67.0314 55.0851 69.6514 57.0166 71.583C58.9482 73.5146 61.5681 74.5996 64.2998 74.5996H146.7C149.432 74.5996 152.052 73.5146 153.983 71.583C155.915 69.6514 157 67.0314 157 64.2998C157 61.5681 155.915 58.9482 153.983 57.0166C152.052 55.085 149.432 54.0001 146.7 54H64.2998Z"
+          fill="white"
+        />
+      </svg>
+    </button>
+    <include src="setting.html"></include>
+    <include src="carousel-normal.html"></include>
+    <include src="carousel-hard.html"></include>
+    <include src="game-over.html"></include>
+
+    <script src="js/main.js" type="module"></script>
+  </body>
+</html>

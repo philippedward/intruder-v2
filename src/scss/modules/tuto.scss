@@ -1,0 +1,133 @@
+/* =========================
+   CAROUSEL / JEU
+========================= */
+
+#carousel,
+#carousel-hard {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+#carousel-hard img {
+  -webkit-user-drag: none;
+  user-select: none;
+  pointer-events: none;
+}
+
+.carousel-window,
+.carousel-window-hard {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.carousel-track,
+.carousel-track-hard {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+.img-text,
+.img-text-hard {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.carousel-track img,
+.carousel-track-hard img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.text,
+.text-hard {
+  position: absolute;
+  bottom: 3%;
+  left: 3%;
+  color: var(--crt-white);
+}
+
+.text-battery,
+.text-battery-hard {
+  position: absolute;
+  top: 3%;
+  left: 3%;
+  color: var(--crt-white);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.text-battery h3,
+.text-battery-hard h3 {
+  font-size: 1rem;
+}
+
+#carousel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 40%,
+    rgba(0, 0, 0, 0.45) 100%
+  );
+  z-index: 10;
+  pointer-events: none;
+}
+
+#carousel-hard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 40%,
+    rgba(0, 0, 0, 0.45) 100%
+  );
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* =========================
+   CAROUSEL HARD - COULEUR ROUGE
+========================= */
+
+#tuto-hard #tuto-box {
+  border-color: #ff0040;
+  box-shadow: 0 0 20px rgba(255, 0, 64, 0.3);
+}
+
+#skip-button-hard {
+  border-color: #ff0040;
+}
+
+#skip-button-hard:hover {
+  background-color: rgba(255, 0, 64, 0.08);
+  border-color: rgba(255, 0, 64, 0.6);
+  box-shadow:
+    0 0 20px rgba(255, 0, 64, 0.3),
+    0 0 40px rgba(255, 0, 64, 0.1),
+    inset 0 0 20px rgba(255, 0, 64, 0.05);
+}
+
+.red-hard:hover {
+  background-color: rgba(255, 0, 64, 0.08);
+  border-color: rgba(255, 0, 64, 0.6);
+  box-shadow:
+    0 0 20px rgba(255, 0, 64, 0.3),
+    0 0 40px rgba(255, 0, 64, 0.1),
+    inset 0 0 20px rgba(255, 0, 64, 0.05);
+  animation:
+    shake 0.5s ease-in-out infinite,
+    button-flicker 0.15s steps(1) infinite;
+}

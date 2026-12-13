@@ -1,0 +1,83 @@
+/* =========================
+   ECRAN GAME OVER
+========================= */
+
+#game-over {
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--crt-dark);
+  background-image: radial-gradient(ellipse at center, #001a05 0%, #000a00 70%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+#game-over::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+/* Ligne de balayage animée sur game over */
+#game-over::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--crt-white),
+    transparent
+  );
+  animation: scan-line 3s linear infinite;
+  pointer-events: none;
+  opacity: 0.3;
+}
+
+@keyframes scan-line {
+  0% {
+    top: -3px;
+  }
+  100% {
+    top: 100vh;
+  }
+}
+
+#restart-button,
+#back-button {
+  background-color: transparent;
+  border: 2px solid var(--crt-white);
+  letter-spacing: 0.15em;
+  text-shadow:
+    0 0 8px var(--crt-white),
+    0 0 15px var(--crt-white-dim);
+  box-shadow:
+    0 0 8px var(--crt-white-glow),
+    inset 0 0 8px rgba(255, 255, 255, 0.05);
+  transition: all 0.1s steps(2);
+  padding: 0.5rem 2rem;
+  cursor: pointer;
+  background-color: transparent;
+}
+
+#restart-button:hover,
+#back-button:hover {
+  background-color: rgba(0, 255, 65, 0.08);
+  border-color: rgba(0, 255, 65, 0.6);
+  box-shadow:
+    0 0 20px rgba(0, 255, 65, 0.3),
+    0 0 40px rgba(0, 255, 65, 0.1),
+    inset 0 0 20px rgba(0, 255, 65, 0.05);
+  animation: shake 0.5s ease-in-out infinite;
+}
