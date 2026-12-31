@@ -819,14 +819,14 @@ function _buildDoorInterval() {
 }
 function startIntervals() {
     timerInterval = setInterval(updateTimer, 1000);
-    monsterInterval = setInterval(spawnMonster, 10000);
+    monsterInterval = setInterval(spawnMonster, 20000);
     doorInterval = _buildDoorInterval();
 }
 function startIntervalsHard() {
     timerInterval = setInterval(updateTimerHard, 1000);
     setTimeout(()=>{
-        monsterInterval = setInterval(spawnMonsterHard, 10000);
-        objectInterval = setInterval(spawnObject, 12000);
+        monsterInterval = setInterval(spawnMonsterHard, 20000);
+        objectInterval = setInterval(spawnObject, 25000);
     }, 30000);
     doorInterval = _buildDoorInterval();
 }

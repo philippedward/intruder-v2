@@ -106,6 +106,10 @@ a:hover {
   display: flex;
 }
 
+.fisrt-information a {
+  color: #00ff41;
+}
+
 #menu-button {
   cursor: pointer;
   z-index: 20;
