@@ -164,7 +164,7 @@ html {
   gap: 5rem;
   position: relative;
   overflow: hidden;
-  padding: 10% 20%;
+  padding: 10% 12%;
 }
 
 #first-screen::after {
@@ -184,10 +184,10 @@ html {
   opacity: 0.2;
 }
 
-.fisrt-title {
+.first-title {
   display: flex;
   flex-direction: column;
-  gap: 20rem;
+  gap: 12rem;
 }
 
 .button-container-first {
