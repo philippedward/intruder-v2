@@ -587,6 +587,7 @@ function hmrAccept(bundle /*: ParcelRequire */ , id /*: string */ ) {
 /* =========================================================
    CONSTANTES & SEUILS
 ========================================================= */ const TRANSPARENCY_THRESHOLD = 0.1;
+const CLICK_RADIUS_PX = 12;
 /* =========================================================
    SÉLECTEURS DOM — ÉCRANS & NAVIGATION
 ========================================================= */ const firstScreen = document.getElementById("first-screen");
@@ -995,6 +996,29 @@ if (window.PointerEvent) {
         passive: true
     });
 }
+function hasOpaquePixelNearPoint(ctx, width, height, rect, cx, cy) {
+    if (cx < rect.left - CLICK_RADIUS_PX || cx > rect.right + CLICK_RADIUS_PX || cy < rect.top - CLICK_RADIUS_PX || cy > rect.bottom + CLICK_RADIUS_PX) return false;
+    const scaleX = rect.width / width;
+    const scaleY = rect.height / height;
+    if (!scaleX || !scaleY) return false;
+    const imageX = (cx - rect.left) / scaleX;
+    const imageY = (cy - rect.top) / scaleY;
+    const radiusX = CLICK_RADIUS_PX / scaleX;
+    const radiusY = CLICK_RADIUS_PX / scaleY;
+    const left = Math.max(0, Math.floor(imageX - radiusX));
+    const top = Math.max(0, Math.floor(imageY - radiusY));
+    const right = Math.min(width - 1, Math.ceil(imageX + radiusX));
+    const bottom = Math.min(height - 1, Math.ceil(imageY + radiusY));
+    const pixels = ctx.getImageData(left, top, right - left + 1, bottom - top + 1);
+    for(let y = top; y <= bottom; y++)for(let x = left; x <= right; x++){
+        const screenX = rect.left + (x + 0.5) * scaleX;
+        const screenY = rect.top + (y + 0.5) * scaleY;
+        if ((screenX - cx) ** 2 + (screenY - cy) ** 2 > CLICK_RADIUS_PX ** 2) continue;
+        const alphaIndex = ((y - top) * pixels.width + (x - left)) * 4 + 3;
+        if (pixels.data[alphaIndex] >= 25) return true;
+    }
+    return false;
+}
 /* =========================================================
    HIT TEST — DÉTECTION MONSTRE SOUS LE CURSEUR (NORMAL)
 ========================================================= */ function getVisibleMonsterAtPoint(cx, cy) {
@@ -1007,11 +1031,8 @@ if (window.PointerEvent) {
         canvas.height = monster.naturalHeight;
         const ctx = canvas.getContext("2d");
         ctx.drawImage(monster, 0, 0);
-        const x = Math.floor((cx - rect.left) / rect.width * monster.naturalWidth);
-        const y = Math.floor((cy - rect.top) / rect.height * monster.naturalHeight);
         try {
-            const pixel = ctx.getImageData(x, y, 1, 1).data;
-            if (pixel[3] >= 25) return monster;
+            if (hasOpaquePixelNearPoint(ctx, monster.naturalWidth, monster.naturalHeight, rect, cx, cy)) return monster;
         } catch  {
             return monster;
         }
@@ -1030,11 +1051,8 @@ if (window.PointerEvent) {
         canvas.height = monster.naturalHeight;
         const ctx = canvas.getContext("2d");
         ctx.drawImage(monster, 0, 0);
-        const x = Math.floor((cx - rect.left) / rect.width * monster.naturalWidth);
-        const y = Math.floor((cy - rect.top) / rect.height * monster.naturalHeight);
         try {
-            const pixel = ctx.getImageData(x, y, 1, 1).data;
-            if (pixel[3] >= 25) return monster;
+            if (hasOpaquePixelNearPoint(ctx, monster.naturalWidth, monster.naturalHeight, rect, cx, cy)) return monster;
         } catch  {
             return monster;
         }
@@ -1054,10 +1072,7 @@ if (window.PointerEvent) {
         const ctx = canvas.getContext("2d");
         try {
             ctx.drawImage(obj, 0, 0);
-            const x = Math.floor((cx - rect.left) / rect.width * (obj.naturalWidth || 1));
-            const y = Math.floor((cy - rect.top) / rect.height * (obj.naturalHeight || 1));
-            const pixel = ctx.getImageData(x, y, 1, 1).data;
-            if (pixel[3] >= 25) return obj;
+            if (hasOpaquePixelNearPoint(ctx, obj.naturalWidth || 1, obj.naturalHeight || 1, rect, cx, cy)) return obj;
         } catch  {
             return obj;
         }
