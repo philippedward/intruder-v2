@@ -738,11 +738,20 @@ img, video {
   font-size: 1rem;
 }
 
-#carousel:before, #carousel-hard:before {
+#carousel:before {
   content: "";
   z-index: 10;
   pointer-events: none;
-  background: radial-gradient(#0000 40%, #00000073 100%);
+  background: radial-gradient(#0000 100%, #00000080 100%);
+  position: absolute;
+  inset: 0;
+}
+
+#carousel-hard:before {
+  content: "";
+  z-index: 10;
+  pointer-events: none;
+  background: radial-gradient(#0000 70%, #00000080 100%);
   position: absolute;
   inset: 0;
 }
