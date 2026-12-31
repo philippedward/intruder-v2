@@ -625,7 +625,6 @@ const pauseMainButtons = document.getElementById("pause-main-buttons");
 const settingsMain = document.getElementById("settings-main");
 const panelGraphics = document.getElementById("panel-graphics");
 const panelSound = document.getElementById("panel-sound");
-const panelControls = document.getElementById("panel-controls");
 /* =========================================================
    VARIABLES GLOBALES — JEU
 ========================================================= */ let index = 0;
@@ -659,7 +658,6 @@ let missedObjects = 0;
 ========================================================= */ let masterVolume = 0.5;
 let musicVolume = 0.5;
 let clickVolume = 0.5;
-let sensitivity = 5;
 let settingsFromFirst = false;
 let firstMusicStarted = false;
 /* =========================================================
@@ -1438,13 +1436,13 @@ function pauseGame() {
     settingsMain.style.display = "none";
     panelGraphics.style.display = "none";
     panelSound.style.display = "none";
-    panelControls.style.display = "none";
     pauseMenu.style.display = "flex";
 }
 function resumeGame() {
     pauseMenu.style.display = "none";
     menuButton.style.display = "block";
-    startIntervals();
+    if (carouselHard.style.display === "block") startIntervalsHard();
+    else startIntervals();
     const ambianceMusic = document.getElementById("ambiance-music");
     ambianceMusic.volume = getVolume("ambiance-music");
     ambianceMusic.play();
@@ -1565,9 +1563,6 @@ function backToMenu() {
     document.querySelectorAll(".carousel-track img:not(.monster-parent)").forEach((img)=>{
         img.style.filter = "brightness(1)";
     });
-    sensitivity = 5;
-    document.getElementById("sensitivity-slider").value = 5;
-    document.getElementById("sensitivity-value").textContent = "5";
 }
 function showPauseMain() {
     if (settingsFromFirst) {
@@ -1583,7 +1578,6 @@ function showPauseMain() {
     settingsMain.style.display = "none";
     panelGraphics.style.display = "none";
     panelSound.style.display = "none";
-    panelControls.style.display = "none";
 }
 function showSettingsMain() {
     pauseTitle.innerHTML = `SETTINGS<span class="point-animation-p">.</span>`;
@@ -1591,7 +1585,6 @@ function showSettingsMain() {
     settingsMain.style.display = "flex";
     panelGraphics.style.display = "none";
     panelSound.style.display = "none";
-    panelControls.style.display = "none";
 }
 function showPanel(panel, title) {
     pauseTitle.innerHTML = `${title}<span class="point-animation-p">.</span>`;
@@ -1607,7 +1600,6 @@ function showPanel(panel, title) {
 document.getElementById("settings-back").addEventListener("click", showPauseMain);
 document.getElementById("btn-graphics").addEventListener("click", ()=>showPanel(panelGraphics, "GRAPHIC"));
 document.getElementById("btn-sound").addEventListener("click", ()=>showPanel(panelSound, "SOUNDS"));
-document.getElementById("btn-controls").addEventListener("click", ()=>showPanel(panelControls, "CONTROL"));
 document.querySelectorAll(".panel-back").forEach((btn)=>{
     btn.addEventListener("click", showSettingsMain);
 });
@@ -1616,10 +1608,6 @@ document.getElementById("brightness-slider").addEventListener("input", (e)=>{
         img.style.filter = `brightness(${e.target.value / 100})`;
     });
     document.getElementById("brightness-value").textContent = e.target.value + "%";
-});
-document.getElementById("sensitivity-slider").addEventListener("input", (e)=>{
-    sensitivity = parseInt(e.target.value);
-    document.getElementById("sensitivity-value").textContent = sensitivity;
 });
 document.getElementById("master-slider").addEventListener("input", (e)=>{
     masterVolume = e.target.value / 100;
@@ -1647,6 +1635,18 @@ resumeButton.addEventListener("click", resumeGame);
 quitButton.addEventListener("click", backToMenu);
 restartButton.addEventListener("click", resetGame);
 backButton.addEventListener("click", backToMenu);
+document.addEventListener("keydown", (event)=>{
+    if (event.key !== "Escape" || event.repeat) return;
+    if (pauseMenu.style.display === "flex") {
+        if (settingsFromFirst) showPauseMain();
+        else resumeGame();
+        return;
+    }
+    const tutorialVisible = getComputedStyle(document.getElementById("tuto-normal")).display !== "none" || getComputedStyle(document.getElementById("tuto-hard")).display !== "none";
+    const gameOverVisible = getComputedStyle(gameOverScreen).display !== "none";
+    const gameActive = carousel.style.display === "block" || carouselHard.style.display === "block";
+    if (gameActive && !tutorialVisible && !gameOverVisible) pauseGame();
+});
 document.getElementById("level-button").addEventListener("click", ()=>{
     firstScreen.style.display = "none";
     startScreen.style.display = "flex";
@@ -1682,33 +1682,33 @@ document.querySelector("[data-difficulty='hard']").addEventListener("click", ()=
 /* =========================================================
    CAROUSEL — NAVIGATION (flèches)
 ========================================================= */ const cameraSound = document.getElementById("camera-sound");
-btnRight.addEventListener("click", ()=>{
-    index = (index + 1) % rooms.length;
-    updateCarousel();
+function playCameraSound() {
     cameraSound.currentTime = 0;
     cameraSound.volume = getVolume("camera-sound");
     cameraSound.play();
-});
-btnLeft.addEventListener("click", ()=>{
-    index = (index - 1 + rooms.length) % rooms.length;
-    updateCarousel();
-    cameraSound.currentTime = 0;
-    cameraSound.volume = getVolume("camera-sound");
-    cameraSound.play();
-});
-btnRightHard.addEventListener("click", ()=>{
-    indexHard = (indexHard + 1) % roomsHard.length;
-    updateCarouselHard();
-    cameraSound.currentTime = 0;
-    cameraSound.volume = getVolume("camera-sound");
-    cameraSound.play();
-});
-btnLeftHard.addEventListener("click", ()=>{
-    indexHard = (indexHard - 1 + roomsHard.length) % roomsHard.length;
-    updateCarouselHard();
-    cameraSound.currentTime = 0;
-    cameraSound.volume = getVolume("camera-sound");
-    cameraSound.play();
+}
+function changeCamera(direction, hardMode) {
+    if (hardMode) {
+        indexHard = (indexHard + direction + roomsHard.length) % roomsHard.length;
+        updateCarouselHard();
+    } else {
+        index = (index + direction + rooms.length) % rooms.length;
+        updateCarousel();
+    }
+    playCameraSound();
+}
+btnRight.addEventListener("click", ()=>changeCamera(1, false));
+btnLeft.addEventListener("click", ()=>changeCamera(-1, false));
+btnRightHard.addEventListener("click", ()=>changeCamera(1, true));
+btnLeftHard.addEventListener("click", ()=>changeCamera(-1, true));
+document.addEventListener("keydown", (event)=>{
+    if (getComputedStyle(pauseMenu).display !== "none" || getComputedStyle(gameOverScreen).display !== "none" || getComputedStyle(document.getElementById("tuto-normal")).display !== "none" || getComputedStyle(document.getElementById("tuto-hard")).display !== "none") return;
+    const key = event.key.toLowerCase();
+    if (key !== "arrowleft" && key !== "arrowright" && key !== "a" && key !== "d") return;
+    const hardMode = carouselHard.style.display === "block";
+    if (!hardMode && carousel.style.display !== "block") return;
+    event.preventDefault();
+    changeCamera(key === "arrowleft" || key === "a" ? -1 : 1, hardMode);
 });
 /* =========================================================
    AUDIO — HOVER & CLICK BOUTONS
